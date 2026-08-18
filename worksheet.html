@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물체를 잡아당기는 힘 학습지</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .fig { background:#0f172a; border-radius:12px; padding:10px; margin:14px 0; }
+  .fig svg { width:100%; height:auto; display:block; }
+  .qbox { border-top:2px solid var(--line); padding-top:18px; margin-top:18px; }
+  .qbox:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .qno { display:inline-block; background:var(--brand); color:#fff; border-radius:8px;
+         padding:2px 12px; font-size:17px; margin-right:8px; }
+  .qtitle { font-size:21px; font-weight:bold; margin:0 0 12px; }
+  .ox-row { display:flex; gap:12px; }
+  .ox-row .opt { flex:1; text-align:center; font-size:26px; font-weight:bold; }
+  .numwrap { display:flex; align-items:center; gap:12px; }
+  .numwrap input { max-width:220px; }
+  .numwrap .unit { font-size:22px; font-weight:bold; }
+  .ans { margin-top:12px; padding:12px 16px; border-radius:10px; font-size:18px; }
+  .ans.ok { background:var(--ok-bg); border-left:6px solid var(--ok); }
+  .ans.no { background:var(--no-bg); border-left:6px solid var(--no); }
+  .savebar {
+    position:sticky; bottom:0; background:#fff; border-top:2px solid var(--line);
+    padding:14px 18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; z-index:50;
+    margin:0 -18px; box-shadow:0 -4px 14px rgba(0,0,0,.06);
+  }
+  .savebar .grow { flex:1 1 auto; font-size:18px; color:var(--sub); }
+  .scoreband { background:var(--band); border-radius:10px; padding:12px 16px; font-size:21px; font-weight:bold; margin:0 0 16px; }
+  .locked input, .locked textarea, .locked select { background:#f3f4f6; color:var(--sub); }
+
+  @media print {
+    .fig text[fill="#e2e8f0"] { fill:#111 !important; }
+    .fig circle[stroke="#e2e8f0"] { stroke:#444 !important; }
+    /* 문항이 21개라 공용값(9pt)에서 조금 키운다 */
+    html, body { font-size: 10pt; line-height: 1.4; }
+    .qtitle { font-size: 10pt; }
+    .opt { font-size: 9pt; }
+    .ox-row .opt { font-size: 10pt; }
+    .numwrap input, .numwrap .unit { font-size: 10pt; }
+    textarea {
+      font-size: 10pt; line-height: 6.8mm;
+      min-height: 12.5mm; height: 13mm;
+      background: repeating-linear-gradient(#fff 0, #fff 6.8mm, #bbb 6.8mm, #bbb 7mm) !important;
+    }
+    table.grid th, table.grid td { font-size: 8.5pt; }
+    .fig svg { height: 30mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>📝 물체를 잡아당기는 힘 학습지</h1>
+  <span class="badge">중학교 1학년 과학 · 힘의 작용</span>
+  <span class="spacer"></span>
+  <a class="home" href="index.html" target="gv-lab" data-win>🍎 실험실 열기 ↗</a>
+</div>
+
+<div class="wrap">
+
+  <!-- 🔑 선생님용 정답지 — worksheet.html?key 로 열린다. 평소에는 숨어 있다. -->
+  <div id="keyRoot">
+    <div class="print-only print-head">
+      <h1>물체를 잡아당기는 힘 학습지 · 정답지</h1>
+      <p class="sub">중학교 1학년 과학 · 힘의 작용 (3) 물체를 잡아당기는 힘 · 선생님용</p>
+    </div>
+    <div class="card no-print keybar">
+      <h2>🔑 정답지</h2>
+      <label><input type="checkbox" id="kQ"> 문제도 함께</label>
+      <label><input type="checkbox" id="kWhy"> 해설도 함께</label>
+      <span class="grow"></span>
+      <a class="btn" href="worksheet.html">← 학생용 학습지</a>
+      <button type="button" class="btn primary" id="kPrint">🖨 인쇄하기</button>
+    </div>
+    <div class="card" id="keySheet"></div>
+  </div>
+
+  <div class="print-only print-head">
+    <h1>물체를 잡아당기는 힘 학습지</h1>
+    <p class="sub">중학교 1학년 과학 · 힘의 작용 — (3) 물체를 잡아당기는 힘</p>
+    <div class="who">1학년 (　　　)반 　(　　　)번 　이름 (　　　　　　　　)</div>
+  </div>
+
+  <div class="card no-print">
+    <h2>이렇게 하세요</h2>
+    <div class="hint">
+      <b>1</b> 오른쪽 위 <b>🍎 실험실 열기</b>를 눌러 실험실을 <b>새 창</b>으로 띄우고 나란히 놓습니다.<br>
+      <b>2</b> 문제를 <b>먼저 예측해서</b> 쓴 다음, 실험실에서 확인합니다.<br>
+      <b>3</b> 다 쓰면 맨 아래 <b>PDF로 저장하기</b>를 누릅니다.
+    </div>
+    <div class="warnbox"><b>제출은 한 번뿐입니다.</b> PDF를 저장하면 답을 고칠 수 없습니다.</div>
+  </div>
+
+  <div class="scoreband hidden" id="scoreBand"></div>
+  <div class="card" id="sheet"></div>
+
+  <div class="savebar">
+    <span class="grow" id="saveMsg">다 썼으면 PDF로 저장해 제출하세요.</span>
+    <button type="button" class="btn" id="btnAnswers">정답 확인 (PDF 저장 후 열림) 🔒</button>
+    <button type="button" class="btn" id="btnClear">쓴 내용 지우기</button>
+    <button type="button" class="btn primary big" id="btnPdf">PDF로 저장하기</button>
+  </div>
+
+  <div class="card no-print" id="aboutCard">
+    <h2>ℹ️ 개인정보 안내</h2>
+    <p class="lead">
+      학년·반·학번·이름은 <b>PDF를 만드는 순간에만</b> 물어보고 <b>PDF 파일 안에만</b> 들어갑니다.
+    </p>
+  </div>
+
+</div>
+
+<script src="js/pdf.js"></script>
+<script src="js/gravity.js"></script>
+<script>
+/* =========================================================
+   worksheet.html — 학습지 문항 · 자동 채점 · PDF 제출
+   ---------------------------------------------------------
+   문항은 선생님의 종이 학습지
+   「Ⅴ 힘의 작용 / 1. 여러 가지 힘 / (3) 물체를 잡아당기는 힘」 3쪽
+   의 빈칸과 물음을 그대로 따라간다.
+   ⚠ 숫자(9.8 N · 1/6 · 1.63 N · 추 6개 · 6 cm)는 **종이와 같은 값**이다.
+   ========================================================= */
+(function () {
+  "use strict";
+  var K = window.PdfKit;
+  var G = window.Gravity;
+
+  var SHEET = [
+    {
+      step: "1단계 · 중력이란 무엇일까",
+      lead: "실험실의 🍎 <b>중력의 방향</b> 장면을 열어 두고 답하세요. " +
+            "나무를 이리저리 옮기며 사과가 떨어지는 방향을 살펴봅니다.",
+      figure: true,
+      items: [
+        { type: "choice", q: "<b>중력</b>이란 무엇일까요?",
+          opts: ["<b>지구가 물체를 당기는 힘</b>", "물체가 지구를 미는 힘",
+                 "물체가 원래 모양으로 돌아가려는 힘"], ans: 0,
+          why: "<b>지구가 물체를 당기는 힘</b>입니다. " +
+               "세 번째 것은 <b>탄성력</b>이에요(다음 소단원에서 배웁니다)." },
+        { type: "choice", q: "지구 위 <b>어디에 서 있든</b> 중력의 방향은 어느 쪽일까요?",
+          opts: ["언제나 화면의 아래쪽", "<b>지구 중심 방향</b>", "서 있는 곳마다 제각각"], ans: 1,
+          why: "<b>지구 중심 방향</b>입니다.<br>" +
+               "실험실에서 나무를 어디에 심어도 화살표가 모두 <b>한 점(지구 중심)</b>에서 만나는 것을 " +
+               "확인해 보세요. 그래서 지구 어디에 있든 자기 발밑을 '아래'라고 느낍니다." },
+        { type: "ox", q: "지구 <b>반대편</b>에 있는 나무에서는 사과가 우주 바깥으로 떨어진다.",
+          ans: false,
+          why: "아닙니다. 그곳에서도 <b>지구 중심 쪽</b>으로 떨어집니다. " +
+               "그 사람에게는 그 방향이 '아래'예요." }
+      ]
+    },
+    {
+      step: "2단계 · 무게와 질량은 어떻게 다를까",
+      lead: "실험실의 ⚖️ <b>질량과 무게</b> 장면에서 물체를 바꿔 가며 확인하세요.",
+      items: [
+        { type: "choice", q: "<b>무게</b>란 무엇일까요?",
+          opts: ["물체의 고유한 양", "<b>물체에 작용하는 중력의 크기</b>", "물체의 부피"], ans: 1,
+          why: "<b>물체에 작용하는 중력의 크기</b>입니다. 그래서 중력이 달라지면 무게도 달라져요." },
+        { type: "choice", q: "<b>질량</b>이란 무엇일까요?",
+          opts: ["<b>물체가 원래 가지고 있는 고유한 양</b>",
+                 "물체에 작용하는 중력의 크기", "물체를 들 때 드는 힘"], ans: 0,
+          why: "<b>물체의 고유한 양</b>입니다. 장소가 바뀌어도 물체 자체가 줄어들지 않으므로 변하지 않습니다." },
+        { type: "choice", q: "<b>무게</b>의 단위는 무엇일까요?",
+          opts: ["g (그램)", "kg (킬로그램)", "<b>N (뉴턴)</b>"], ans: 2,
+          why: "<b>N(뉴턴)</b> — 무게는 <b>힘</b>이므로 힘의 단위를 씁니다." },
+        { type: "choice", q: "<b>질량</b>의 단위는 무엇일까요?",
+          opts: ["<b>g (그램) · kg (킬로그램)</b>", "N (뉴턴)", "cm (센티미터)"], ans: 0,
+          why: "<b>g · kg</b> 입니다. 단위가 다르다는 것은 <b>다른 양</b>이라는 뜻이에요." },
+        { type: "num", q: "지구에서 질량이 <b>1 kg</b>인 물체의 무게는 약 몇 N 일까요?",
+          unit: "N", ans: 9.8, tol: 0.3,
+          why: "약 <b>9.8 N</b> 입니다. 지구에서는 질량 1 kg 마다 약 9.8 N 의 무게가 됩니다." },
+        { type: "num", q: "그렇다면 질량이 <b>3 kg</b>인 책가방의 지구에서의 무게는 몇 N 일까요?",
+          unit: "N", ans: 29.4, tol: 0.6,
+          why: "<b>29.4 N</b> — 3 × 9.8 = 29.4 입니다. 무게 = <b>질량 × 중력</b>." }
+      ]
+    },
+    {
+      step: "3단계 · 달에 가면 어떻게 될까",
+      lead: "달의 중력은 지구 중력의 약 <b>6분의 1</b>입니다. " +
+            "실험실에서 장소를 <b>🌕 달</b>로 바꿔 확인하세요(미션 2·3).",
+      items: [
+        { type: "tbl", q: "질량이 <b>1 kg</b>인 물체의 지구와 달에서의 값을 표에 채우세요.",
+          head: ["", "질량", "무게"],
+          rows: ["🌏 지구", "🌕 달"],
+          keyAns: [["1 kg", "약 9.8 N"], ["1 kg", "약 1.63 N"]] },
+        { type: "num", q: "질량이 <b>1 kg</b>인 물체의 <b>달</b>에서의 무게는 약 몇 N 일까요?",
+          unit: "N", ans: 1.63, tol: 0.1,
+          why: "약 <b>1.63 N</b> — 9.8 ÷ 6 = 1.63 입니다. 중력이 6분의 1이니 무게도 6분의 1이에요." },
+        { type: "choice", q: "중력이 바뀌면 <b>질량</b>은 어떻게 될까요?",
+          opts: ["6분의 1이 된다", "<b>바뀌지 않는다</b>", "6배가 된다"], ans: 1,
+          why: "<b>바뀌지 않습니다.</b> 달에 갔다고 물체가 줄어들지 않으니까요." },
+        { type: "choice", q: "중력이 바뀌면 <b>무게</b>는 어떻게 될까요?",
+          opts: ["<b>바뀐다</b>", "바뀌지 않는다", "물체에 따라 다르다"], ans: 0,
+          why: "<b>바뀝니다.</b> 무게는 <b>중력의 크기</b>이므로 중력이 달라지면 함께 달라집니다." },
+        { type: "text", q: "달에 가면 <b>질량은 그대로인데 무게만 바뀌는 까닭</b>을 설명해 보세요.",
+          why: "질량은 <b>물체 자신의 양</b>이고, 무게는 <b>물체에 작용하는 중력의 크기</b>이기 때문입니다.<br>" +
+               "달에 간다고 물체가 줄어들지는 않으므로 질량은 그대로지만, " +
+               "달이 당기는 힘이 지구의 6분의 1이라 무게는 6분의 1이 됩니다." }
+      ]
+    },
+    {
+      step: "4단계 · 두 저울은 무엇을 잴까",
+      lead: "실험실의 🎚️ <b>두 저울</b> 장면에서 지구와 달을 오가며 비교하세요(미션 4·5·6).",
+      items: [
+        { type: "num", q: "지구에서 양팔저울 왼쪽에 <b>사과</b>, 오른쪽에 <b>50 g 짜리 추 6개</b>를 " +
+               "올렸더니 균형을 이루었습니다. <b>달</b>에서 균형을 이루려면 추를 몇 개 올려야 할까요?",
+          unit: "개", ans: 6, tol: 0.5,
+          why: "<b>6개 그대로</b>입니다. 양팔저울은 <b>양쪽에 같은 중력</b>이 걸려 서로 지워지기 때문이에요." },
+        { type: "choice", q: "그렇다면 <b>양팔저울</b>로 재는 것은 무엇일까요?",
+          opts: ["무게", "<b>질량</b>", "부피"], ans: 1,
+          why: "<b>질량</b>입니다. 장소가 바뀌어도 값이 변하지 않으니까요." },
+        { type: "num", q: "지구에서 용수철에 사과를 매달았더니 <b>6 cm</b> 늘어났습니다. " +
+               "<b>달</b>에서 같은 사과를 매달면 몇 cm 늘어날까요?",
+          unit: "cm", ans: 1, tol: 0.2,
+          why: "<b>1 cm</b> — 6 cm 의 6분의 1입니다. 용수철은 <b>잡아당기는 힘(무게)만큼</b> 늘어나니까요." },
+        { type: "choice", q: "그렇다면 <b>용수철저울</b>로 재는 것은 무엇일까요?",
+          opts: ["<b>무게</b>", "질량", "온도"], ans: 0,
+          why: "<b>무게</b>입니다. 장소가 바뀌면 값도 함께 바뀌니까요." },
+        { type: "ox", q: "같은 물체를 <b>용수철저울</b>로 재면 지구와 달에서 눈금이 똑같다.",
+          ans: false,
+          why: "다릅니다. 달에서는 무게가 6분의 1이므로 <b>눈금도 6분의 1</b>이 됩니다. " +
+               "눈금이 같은 것은 <b>양팔저울</b>이에요." }
+      ]
+    },
+    {
+      step: "5단계 · 생활 속에서, 그리고 정리",
+      lead: "",
+      items: [
+        { type: "choice", q: "몸무게를 재는 <b>가정용 저울</b>은 용수철의 성질을 이용합니다. " +
+               "질량 <b>60 kg</b>인 사람이 <b>달</b>에서 이 저울에 올라가면 눈금은 어떻게 될까요?",
+          opts: ["60 kg 그대로 나온다", "<b>지구에서의 6분의 1쯤으로 줄어든다</b>", "6배로 늘어난다"], ans: 1,
+          why: "<b>6분의 1쯤으로 줄어듭니다.</b> 가정용 저울은 용수철을 쓰므로 <b>무게</b>를 재기 때문이에요.<br>" +
+               "<em>사람의 질량은 달에서도 60 kg 그대로입니다 — 줄어든 것은 무게입니다.</em>" },
+        { type: "text", q: "이 단원에서 배운 것을 <b>한 문장</b>으로 정리해 보세요.<br>" +
+               "<em>(‘질량’과 ‘무게’를 넣어서 써 보면 좋습니다.)</em>",
+          why: "예시 — <b>“질량은 물체가 원래 가진 고유한 양이라 어디서든 변하지 않지만, " +
+               "무게는 물체에 작용하는 중력의 크기라서 중력이 달라지면 함께 달라진다.”</b>" }
+      ]
+    }
+  ];
+
+  var ctrls = [], submitted = false, lastInfo = null, lastPages = null;
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  /* 지구와 네 그루 나무 — 학습지 3쪽의 그림 그대로.
+     ⚠ 화살표는 반드시 **중심을 향한다**. 엔진의 fallDirection 을 그대로 쓴다. */
+  function earthFigure() {
+    var cx = 320, cy = 100, R = 62, A = 34;
+    var svg = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" ' +
+              'fill="rgba(96,165,250,0.25)" stroke="#e2e8f0" stroke-width="1.5"/>' +
+              '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#e2e8f0"/>';
+    [90, 0, 270, 180].forEach(function (deg) {
+      var a = deg * Math.PI / 180;
+      var ox = Math.cos(a), oy = -Math.sin(a);
+      var tx = cx + ox * R, ty = cy + oy * R;
+      var d = G.fallDirection(deg);
+      var ex = tx + d.x * A, ey = ty - d.y * A;
+      svg += '<circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="7" fill="#22c55e"/>' +
+             '<line x1="' + tx.toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + ex.toFixed(1) +
+             '" y2="' + ey.toFixed(1) + '" stroke="#e2e8f0" stroke-width="2"/>';
+    });
+    svg += '<text x="' + cx + '" y="' + (cy + R + 30) + '" fill="#e2e8f0" font-size="13" ' +
+           'text-anchor="middle">사과가 떨어지는 방향은 모두 지구 중심 쪽</text>';
+    return '<div class="fig"><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">' +
+           svg + '</svg></div>';
+  }
+
+  function build() {
+    var host = document.getElementById("sheet");
+    host.innerHTML = "";
+    var qno = 0;
+    SHEET.forEach(function (stepDef, si) {
+      host.appendChild(el("h2", null, '<span class="step">' + (si + 1) + '</span>' + stepDef.step));
+      if (stepDef.lead) host.appendChild(el("p", "lead", stepDef.lead));
+      if (stepDef.figure) host.appendChild(el("div", null, earthFigure()).firstChild);
+      stepDef.items.forEach(function (it) {
+        qno++;
+        var box = el("div", "qbox");
+        box.appendChild(el("p", "qtitle", '<span class="qno">' + qno + '</span>' + it.q));
+        var c = renderItem(it, box);
+        c.def = it; c.no = qno; c.step = si;
+        c.ansBox = el("div", "ans hidden");
+        box.appendChild(c.ansBox);
+        ctrls.push(c);
+        host.appendChild(box);
+      });
+    });
+    restore();
+  }
+
+  function renderItem(it, box) {
+    if (it.type === "choice" || it.type === "ox") {
+      var opts = it.type === "ox" ? ["O (맞다)", "X (아니다)"] : it.opts;
+      var wrap = el("div", it.type === "ox" ? "opts ox-row" : "opts");
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = it.type === "ox" ? "row" : "column";
+      wrap.style.gap = "8px";
+      var pick = -1, btns = [];
+      opts.forEach(function (t, i) {
+        var b = el("button", "opt", (it.type === "ox" ? "" : "④①②③".charAt(i + 1) + " ") + t);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (submitted) { K.toast("제출한 뒤에는 답을 고칠 수 없습니다.", "warn"); return; }
+          pick = i;
+          btns.forEach(function (x, j) { x.classList.toggle("on", j === i); });
+          save();
+        });
+        btns.push(b); wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+      var right = it.type === "ox" ? (it.ans ? 0 : 1) : it.ans;
+      return {
+        get: function () { return pick; },
+        set: function (v) { pick = v; btns.forEach(function (x, j) { x.classList.toggle("on", j === v); }); },
+        forPdf: function () { return pick < 0 ? "" : stripTags(opts[pick]); },
+        grade: function () { return pick === right; },
+        rightText: function () { return stripTags(opts[right]); },
+        lock: function () { btns.forEach(function (b) { b.disabled = true; }); },
+        markAnswer: function () {
+          btns.forEach(function (b, j) {
+            if (j === right) b.classList.add("right");
+            else if (j === pick) b.classList.add("wrong");
+          });
+        }
+      };
+    }
+
+    if (it.type === "num") {
+      var w = el("div", "numwrap");
+      var inp = el("input"); inp.type = "text"; inp.inputMode = "decimal";
+      inp.placeholder = "숫자만 쓰세요";
+      inp.addEventListener("input", save);
+      w.appendChild(inp); w.appendChild(el("span", "unit", it.unit || ""));
+      box.appendChild(w);
+      return {
+        get: function () { return inp.value; },
+        set: function (v) { inp.value = v || ""; },
+        forPdf: function () { return inp.value ? inp.value + " " + (it.unit || "") : ""; },
+        grade: function () {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ""));
+          return isFinite(v) && Math.abs(v - it.ans) <= (it.tol || 0.01);
+        },
+        rightText: function () { return it.ans + " " + (it.unit || ""); },
+        lock: function () { inp.disabled = true; }
+      };
+    }
+
+    if (it.type === "text") {
+      var ta = el("textarea");
+      ta.placeholder = "여기에 자기 말로 써 보세요.";
+      ta.addEventListener("input", save);
+      box.appendChild(ta);
+      return {
+        get: function () { return ta.value; },
+        set: function (v) { ta.value = v || ""; },
+        forPdf: function () { return ta.value; },
+        lock: function () { ta.disabled = true; }
+      };
+    }
+
+    if (it.type === "tbl") {
+      var scroll = el("div", "tablescroll");
+      var tb = el("table", "grid");
+      var thead = el("thead"), tr = el("tr");
+      it.head.forEach(function (t) { tr.appendChild(el("th", null, t)); });
+      thead.appendChild(tr); tb.appendChild(thead);
+      var body = el("tbody"), inputs = [];
+      it.rows.forEach(function (rowName) {
+        var r = el("tr");
+        r.appendChild(el("td", "left", "<b>" + rowName + "</b>"));
+        var line = [];
+        for (var ci = 1; ci < it.head.length; ci++) {
+          var td = el("td");
+          var i2 = el("input"); i2.type = "text";
+          i2.addEventListener("input", save);
+          td.appendChild(i2); r.appendChild(td); line.push(i2);
+        }
+        inputs.push(line); body.appendChild(r);
+      });
+      tb.appendChild(body); scroll.appendChild(tb); box.appendChild(scroll);
+      return {
+        get: function () { return inputs.map(function (l) { return l.map(function (i) { return i.value; }); }); },
+        set: function (v) {
+          if (!v) return;
+          v.forEach(function (l, ri) { (l || []).forEach(function (val, ci) { if (inputs[ri] && inputs[ri][ci]) inputs[ri][ci].value = val; }); });
+        },
+        forPdfTable: function () {
+          return [it.head].concat(inputs.map(function (l, ri) {
+            return [it.rows[ri]].concat(l.map(function (i) { return i.value || "-"; }));
+          }));
+        },
+        forPdf: function () { return ""; },
+        lock: function () { inputs.forEach(function (l) { l.forEach(function (i) { i.disabled = true; }); }); }
+      };
+    }
+
+    return { get: function () { return null; }, set: function () {}, forPdf: function () { return ""; }, lock: function () {} };
+  }
+
+  function save() {
+    if (submitted) return;
+    try { sessionStorage.setItem("gv_worksheet", JSON.stringify(ctrls.map(function (c) { return c.get(); }))); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem("gv_worksheet") || "null");
+      if (v && v.length === ctrls.length) ctrls.forEach(function (c, i) { c.set(v[i]); });
+    } catch (e) {}
+  }
+
+  function score() {
+    var got = 0, all = 0;
+    ctrls.forEach(function (c) { if (!c.grade) return; all++; if (c.grade()) got++; });
+    return { got: got, all: all };
+  }
+
+  function makePdf(info) {
+    var sc = score();
+    var doc = K.createDoc({
+      title: "물체를 잡아당기는 힘 학습지",
+      subtitle: "중학교 1학년 과학 · 힘의 작용 (3) 물체를 잡아당기는 힘",
+      meta: { grade: info.grade, cls: info.cls, num: info.num, name: info.name,
+              when: info.when, right: "자동 채점 " + sc.got + " / " + sc.all },
+      footer: "물체를 잡아당기는 힘 실험실"
+    });
+    var qi = 0;
+    SHEET.forEach(function (stepDef) {
+      doc.h1(stepDef.step);
+      if (stepDef.lead) doc.p(stripTags(stepDef.lead), { size: 20, lh: 29 });
+      stepDef.items.forEach(function () {
+        var c = ctrls[qi++], it = c.def;
+        doc.h2(c.no + ". " + stripTags(it.q));
+        if (c.forPdfTable) {
+          var rows = c.forPdfTable();
+          doc.table(rows, rows[0].map(function (_, i) { return i === 0 ? 1.6 : 1; }));
+        } else {
+          doc.box(null, c.forPdf(), { minLines: it.type === "text" ? 3 : 1 });
+        }
+        if (c.grade) {
+          var ok = c.grade();
+          doc.mark(ok ? "정답" : "오답 · 정답은 " + c.rightText(), ok);
+        }
+      });
+      doc.gap(6);
+    });
+    doc.pageBreak();
+    doc.h1("정답과 해설");
+    var qj = 0;
+    SHEET.forEach(function (stepDef) {
+      stepDef.items.forEach(function () {
+        var c = ctrls[qj++];
+        if (!c.def.why) return;
+        doc.h2(c.no + ". " + stripTags(c.def.q));
+        doc.p(stripTags(c.def.why), { size: 21, lh: 30, color: "#111827" });
+        doc.gap(4);
+      });
+    });
+    return doc.finish();
+  }
+
+  function stripTags(s) {
+    return String(s || "").replace(/<br\s*\/?>/gi, " ").replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, "");
+  }
+
+  function applyLockState() {
+    document.body.classList.toggle("locked", submitted);
+    document.getElementById("btnClear").classList.toggle("hidden", submitted);
+    document.getElementById("btnPdf").textContent = submitted ? "PDF 다시 받기" : "PDF로 저장하기";
+    document.getElementById("btnAnswers").textContent =
+      submitted ? "정답·해설 모두 보기" : "정답 확인 (PDF 저장 후 열림) 🔒";
+    if (submitted) {
+      var sc = score(), band = document.getElementById("scoreBand");
+      band.classList.remove("hidden");
+      band.textContent = "✅ 제출했습니다 · 자동 채점 " + sc.got + " / " + sc.all +
+                         " (서술·표는 선생님이 읽습니다)";
+      document.getElementById("saveMsg").textContent = "제출이 끝났습니다. 정답과 해설을 확인하세요.";
+      ctrls.forEach(function (c) { if (c.lock) c.lock(); });
+    }
+  }
+
+  function revealAnswers() {
+    ctrls.forEach(function (c) {
+      if (c.markAnswer) c.markAnswer();
+      if (!c.def.why) return;
+      var ok = c.grade ? c.grade() : null;
+      c.ansBox.className = "ans " + (ok === null ? "ok" : (ok ? "ok" : "no"));
+      c.ansBox.innerHTML = (ok === null ? "💡 <b>이렇게 생각해 보세요</b><br>"
+                                        : (ok ? "⭕ <b>정답입니다.</b><br>" : "❌ <b>정답은 「" + c.rightText() + "」 입니다.</b><br>"))
+                           + c.def.why;
+      c.ansBox.classList.remove("hidden");
+    });
+  }
+
+  function bind() {
+    document.getElementById("btnPdf").addEventListener("click", function () {
+      if (submitted) {
+        if (!lastInfo || !lastPages) return;
+        K.downloadBlob(K.buildPdf(lastPages), K.makeFileName("잡아당기는힘학습지", lastInfo));
+        K.toast("다시 내려받았습니다.", "ok");
+        return;
+      }
+      if (!confirm("PDF로 저장하면 답을 고칠 수 없고 정답이 열립니다.\n다 썼는지 확인했나요?")) return;
+      K.askStudentInfo({}, function (info) {
+        try {
+          var pages = makePdf(info);
+          lastInfo = info; lastPages = pages;
+          K.downloadBlob(K.buildPdf(pages), K.makeFileName("잡아당기는힘학습지", info));
+          submitted = true;
+          try { sessionStorage.removeItem("gv_worksheet"); } catch (e) {}
+          applyLockState(); revealAnswers();
+          K.toast("제출했습니다. 정답과 해설이 열렸습니다.", "ok");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          K.toast("PDF를 만들지 못했습니다: " + err.message, "no");
+        }
+      });
+    });
+
+    document.getElementById("btnClear").addEventListener("click", function () {
+      if (submitted) return;
+      if (!confirm("쓴 내용을 모두 지울까요?")) return;
+      ctrls.forEach(function (c) { c.set(c.def.type === "choice" || c.def.type === "ox" ? -1 : ""); });
+      try { sessionStorage.removeItem("gv_worksheet"); } catch (e) {}
+    });
+
+    document.getElementById("btnAnswers").addEventListener("click", function () {
+      if (!submitted) { K.toast("정답은 PDF로 저장(제출)한 뒤에 열립니다.", "warn"); return; }
+      revealAnswers();
+      K.toast("정답과 해설을 모두 열었습니다.", "ok");
+    });
+  }
+
+  /* ---------------------------------------------------------
+     🔑 정답지 (선생님용) — worksheet.html?key
+     학생용과 **같은 SHEET 를 그대로** 읽는다. 정답을 따로 적어 두지
+     않으므로, 문항을 고치면 정답지도 저절로 따라온다.
+     표(tbl)만은 정답이 자료에 없어 `keyAns` 를 문항에 함께 적어 둔다.
+     --------------------------------------------------------- */
+  function keyAnswerHtml(c) {
+    var it = c.def;
+    if (it.type === "tbl") {
+      if (typeof it.keyAns === "string") return it.keyAns;
+      if (!it.keyAns) return "<i>실험실에서 읽은 값</i>";
+      return it.keyAns.map(function (row, ri) {
+        return it.rows[ri] + " — " + row.join(" / ");
+      }).join("<br>");
+    }
+    if (it.type === "text") return "<i>서술형</i> · " + stripTags(it.why || "");
+    return c.rightText ? c.rightText() : "—";
+  }
+
+  function buildKey() {
+    document.body.classList.add("keymode");
+    document.title = "물체를 잡아당기는 힘 학습지 정답지";
+    var top = document.querySelector(".top h1");
+    if (top) top.textContent = "🔑 물체를 잡아당기는 힘 학습지 — 정답지";
+
+    var host = document.getElementById("keySheet");
+    var cur = -1, list = null;
+    ctrls.forEach(function (c) {
+      if (c.step !== cur) {
+        cur = c.step;
+        host.appendChild(el("div", "kstep", SHEET[cur].step));
+        list = el("div", "klist");
+        host.appendChild(list);
+      }
+      var row = el("div", "krow");
+      row.appendChild(el("span", "kno", String(c.no)));
+      var body = el("div", "kbody");
+      body.appendChild(el("div", "kq", stripTags(c.def.q)));
+      body.appendChild(el("div", "ka", keyAnswerHtml(c)));
+      /* 서술형은 정답 자리에 이미 해설이 들어가 있어 두 번 쓰지 않는다. */
+      if (c.def.why && c.def.type !== "text") {
+        body.appendChild(el("div", "kwhy", stripTags(c.def.why)));
+      }
+      row.appendChild(body);
+      list.appendChild(row);
+    });
+
+    function toggle(id, cls) {
+      var box = document.getElementById(id);
+      box.addEventListener("change", function () {
+        document.body.classList.toggle(cls, box.checked);
+      });
+    }
+    toggle("kQ", "showq");
+    toggle("kWhy", "showwhy");
+    document.getElementById("kPrint").addEventListener("click", function () { window.print(); });
+  }
+
+  build(); bind(); applyLockState();
+  if (/(^|[?&])key(=|&|$)/.test(location.search)) buildKey();
+
+  window.GVSheet = {
+    buildKey: buildKey, keyAnswerHtml: keyAnswerHtml,
+    ctrls: ctrls, score: score, makePdf: makePdf, SHEET: SHEET,
+    isSubmitted: function () { return submitted; },
+    forceSubmit: function (info) {
+      var pages = makePdf(info); lastInfo = info; lastPages = pages;
+      submitted = true; applyLockState(); revealAnswers();
+      return pages;
+    }
+  };
+})();
+</script>
+</body>
+</html>

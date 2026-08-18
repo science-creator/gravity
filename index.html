@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물체를 잡아당기는 힘 실험실</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="top">
+  <h1>🍎 물체를 잡아당기는 힘</h1>
+  <span class="badge">중학교 1학년 과학 · 힘의 작용</span>
+  <span class="spacer"></span>
+  <a class="home" href="worksheet.html" target="gv-worksheet" data-win>📝 학습지 ↗</a>
+  <a class="home" href="teacher.html">선생님용 ▸</a>
+</div>
+
+<div class="wrap">
+
+  <div class="scenes" id="scenes">
+    <button type="button" class="scene-btn on" data-scene="dir"><span class="em">🍎</span> 중력의 방향</button>
+    <button type="button" class="scene-btn" data-scene="mass"><span class="em">⚖️</span> 질량과 무게</button>
+    <button type="button" class="scene-btn" data-scene="scale"><span class="em">🎚️</span> 두 저울</button>
+    <button type="button" class="scene-btn" data-scene="mission"><span class="em">🏆</span> 미션 도전</button>
+  </div>
+
+  <div class="card hidden" id="missionCard">
+    <h2>🏆 미션 도전 <span class="step">깬 미션 <span id="missionScore">0 / 6</span></span></h2>
+    <p class="lead">먼저 <b>예측</b>하고, 실제로 <b>확인</b>하세요. 성공하면 이유가 열립니다.</p>
+    <div class="mission-list" id="missionList"></div>
+    <div class="mission-body hidden" id="missionBody">
+      <h3 id="mTitle"></h3>
+      <p id="mStory"></p>
+      <div class="predict hidden" id="mPredict">
+        <div class="q" id="mQ"></div>
+        <div class="opts" id="mOpts"></div>
+      </div>
+      <div class="predict hidden" id="mGoals"></div>
+      <div class="verdict hidden" id="mVerdict"></div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+
+    <div>
+      <div class="playbar">
+        <button type="button" class="btn" id="btnReset">↺ 처음으로</button>
+        <button type="button" class="btn" id="btnRecord">📋 지금 값 기록</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="stage"></canvas>
+        <div class="stage-tip" id="tip"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2>📋 실험 기록 <span class="step">학습지에 옮겨 적기</span></h2>
+        <p class="lead">궁금한 값이 나오면 <b>📋 지금 값 기록</b>을 누르세요.</p>
+        <div class="tablescroll">
+          <table class="grid">
+            <thead>
+              <tr><th>번호</th><th>물체</th><th>장소</th><th>질량</th><th>무게</th><th>추 개수</th><th>용수철</th></tr>
+            </thead>
+            <tbody id="recBody"></tbody>
+          </table>
+        </div>
+        <p id="recEmpty" class="hint">아직 기록이 없습니다.</p>
+        <div class="btnrow"><button type="button" class="btn" id="btnClearRec">기록 지우기</button></div>
+      </div>
+
+      <div class="card">
+        <h2>🔎 무엇을 보고 있는 걸까?</h2>
+        <div class="hint">
+          <b>중력</b> — 지구가 물체를 잡아당기는 힘. 방향은 언제나 <b>지구 중심 쪽</b>입니다.<br>
+          <b>무게</b> — 물체에 작용하는 <b>중력의 크기</b>. 단위는 <b>N(뉴턴)</b>.<br>
+          <b>질량</b> — 물체가 원래 가지고 있는 <b>고유한 양</b>. 단위는 <b>g · kg</b>.
+        </div>
+        <div class="warnbox">
+          <b>이 앱의 결론은 한 가지입니다.</b><br>
+          <b>질량은 물체의 것이고, 무게는 '어디에 있느냐'의 것입니다.</b>
+          달에 가도 물체가 줄어들지 않으니 <b>질량은 그대로</b>지만,
+          잡아당기는 힘이 6분의 1이라 <b>무게는 6분의 1</b>이 됩니다.<br>
+          그래서 <b>양팔저울</b>은 달에서도 추 개수가 같고(질량을 재니까),
+          <b>용수철저울</b>은 달에서 눈금이 줄어듭니다(무게를 재니까).
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3 id="gaugeTitle">⚖️ 질량과 무게</h3>
+        <p class="sub" id="gaugeSub">장소를 바꾸면 무엇이 변할까</p>
+        <div class="bars">
+          <div class="bar-row total">
+            <div class="bar-name"><span class="dot" style="background:#4ade80"></span><span id="barName1">질량</span></div>
+            <div class="bar-track" id="barA">
+              <div class="bar-fill" style="background:linear-gradient(90deg,#bbf7d0,#16a34a)"></div>
+              <div class="bar-val">0</div>
+            </div>
+          </div>
+          <div class="bar-row" id="rowB">
+            <div class="bar-name"><span class="dot" style="background:#fbbf24"></span><span id="barName2">무게</span></div>
+            <div class="bar-track" id="barB">
+              <div class="bar-fill" style="background:linear-gradient(90deg,#fde68a,#f59e0b)"></div>
+              <div class="bar-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="readouts">
+          <div class="ro"><b id="roName1">질량</b><span id="roVal1">-</span><i id="roUnit1"></i></div>
+          <div class="ro"><b id="roName2">무게</b><span id="roVal2">-</span><i id="roUnit2"></i></div>
+          <div class="ro"><b id="roName3">중력</b><span id="roVal3">-</span><i id="roUnit3"></i></div>
+          <div class="ro"><b id="roName4">지구와 견주면</b><span id="roVal4">-</span><i id="roUnit4"></i></div>
+        </div>
+
+        <div class="formula">
+          <div id="fLaw"></div>
+          <div id="fWhy"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 id="graphTitle">📈 질량과 무게</h3>
+        <p class="sub" id="graphSub">질량이 늘면 무게도 비례해서 는다</p>
+        <canvas class="graph" id="graph"></canvas>
+      </div>
+
+      <div class="panel">
+        <h3>🎛️ 조작</h3>
+
+        <div class="ctl" data-for="mass scale mission" data-need="thing">
+          <label>물체 <span></span></label>
+          <div class="chips" id="chipThing">
+            <button type="button" class="chip on" data-val="apple">🍎 사과</button>
+            <button type="button" class="chip" data-val="book">📕 책</button>
+            <button type="button" class="chip" data-val="bag">🎒 책가방</button>
+            <button type="button" class="chip" data-val="melon">🍉 수박</button>
+          </div>
+        </div>
+
+        <div class="ctl" data-for="mass scale mission" data-need="place">
+          <label>어디에서 잴까? <span></span></label>
+          <div class="chips" id="chipPlace">
+            <button type="button" class="chip on" data-val="earth">🌏 지구</button>
+            <button type="button" class="chip" data-val="moon">🌕 달</button>
+          </div>
+        </div>
+
+        <div class="ctl" data-for="dir mission" data-need="tree">
+          <label>나무를 어디에 심을까? <span id="valTree">위쪽 (90°)</span></label>
+          <input type="range" id="rngTree" min="0" max="359" step="1" value="90">
+        </div>
+
+        <div class="hint" style="font-size:16px;margin-top:16px">
+          <b>N(뉴턴)</b>은 <b>힘</b>의 단위, <b>kg</b>은 <b>질량</b>의 단위입니다.
+          단위가 다르면 <b>다른 양</b>이라는 뜻이에요.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /stage-wrap -->
+
+  <div class="card">
+    <h2>📚 이 실험은 무엇과 이어질까</h2>
+    <div class="tablescroll">
+      <table class="grid">
+        <tr><th>소단원</th><th>학습 목표</th><th>여기서 하는 일</th></tr>
+        <tr><td>(3) 물체를 잡아당기는 힘</td>
+            <td class="left">물체에 작용하는 중력의 크기와 방향을 설명할 수 있다</td>
+            <td class="left">🍎 중력의 방향 · ⚖️ 질량과 무게 · 🎚️ 두 저울</td></tr>
+        <tr><td>(6) 물체를 떠오르게 하는 힘</td>
+            <td class="left">부력의 개념을 알고, 중력과 부력의 크기에 따른 물체의 움직임을 설명할 수 있다</td>
+            <td class="left">부력 실험실 <em>(다른 앱)</em></td></tr>
+      </table>
+    </div>
+    <div class="hint">
+      중력을 알고 나면 <b>부력</b>이 쉬워집니다 — 부력은 <b>중력과 반대 방향</b>으로 밀어 올리는 힘이니까요.
+    </div>
+  </div>
+
+</div>
+
+<script src="js/pdf.js"></script>
+<script src="js/gravity.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

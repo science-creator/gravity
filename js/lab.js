@@ -63,7 +63,7 @@
              "사과가 익어 떨어졌다. 사과는 <b>어느 쪽</b>으로 떨어질까?",
       scene: "dir", setup: { treeDeg: 90 }, allow: ["tree"],
       predict: { q: "지구 반대편 나무의 사과가 떨어지는 방향은?",
-                 opts: ["우주 바깥쪽으로", "<b>지구 중심 쪽으로</b>", "옆으로"], ans: 1 },
+                 opts: ["우주 바깥쪽으로", "지구 중심 쪽으로", "옆으로"], ans: 1 },
       goals: [{ key: "treeDown", text: "나무를 <b>지구 아래쪽</b>(180°~360°)에 심어 보기" }],
       why: "<b>지구 중심 쪽</b>입니다. 어디에 서 있든 마찬가지예요.<br>" +
            "중력은 <b>지구가 물체를 당기는 힘</b>이고, 그 방향은 언제나 <b>지구 중심 방향</b>입니다.<br>" +
@@ -75,7 +75,7 @@
       story: "질량 <b>1 kg</b>인 책을 우주선에 싣고 <b>달</b>에 갔다. 달에서 이 책의 <b>질량</b>은 얼마일까?",
       scene: "mass", setup: { thing: "book", place: "earth" }, allow: ["thing", "place"],
       predict: { q: "달에서 책의 질량은?",
-                 opts: ["<b>1 kg 그대로</b>", "6분의 1인 약 0.17 kg", "6배인 6 kg"], ans: 0 },
+                 opts: ["1 kg 그대로", "6분의 1인 약 0.17 kg", "6배인 6 kg"], ans: 0 },
       goals: [{ key: "moonSeen", text: "장소를 <b>🌕 달</b>로 바꿔 질량 확인하기" }],
       why: "<b>1 kg 그대로</b>입니다.<br>" +
            "질량은 <b>물체가 원래 가지고 있는 고유한 양</b>이에요. 달에 갔다고 책이 줄어들지 않으니 " +
@@ -87,7 +87,7 @@
       story: "같은 책(질량 1 kg)의 <b>무게</b>는 어떨까? 지구에서는 약 <b>9.8 N</b> 이었다.",
       scene: "mass", setup: { thing: "book", place: "earth" }, allow: ["thing", "place"],
       predict: { q: "달에서 책의 무게는?",
-                 opts: ["9.8 N 그대로", "<b>6분의 1인 약 1.63 N</b>", "6배인 약 58.8 N"], ans: 1 },
+                 opts: ["9.8 N 그대로", "6분의 1인 약 1.63 N", "6배인 약 58.8 N"], ans: 1 },
       goals: [{ key: "moonSeen", text: "장소를 <b>🌕 달</b>로 바꿔 무게 확인하기" }],
       why: "<b>약 1.63 N</b> — 지구에서의 <b>6분의 1</b>입니다.<br>" +
            "무게는 <b>물체에 작용하는 중력의 크기</b>예요. 달의 중력이 지구의 6분의 1이니 " +
@@ -100,7 +100,7 @@
              "균형을 이루었다. <b>달</b>에서도 균형을 이루려면 추를 몇 개 올려야 할까?",
       scene: "scale", setup: { thing: "apple", place: "earth" }, allow: ["thing", "place"],
       predict: { q: "달에서 균형을 이루려면 추는 몇 개?",
-                 opts: ["<b>6개 그대로</b>", "1개", "36개"], ans: 0 },
+                 opts: ["6개 그대로", "1개", "36개"], ans: 0 },
       goals: [{ key: "moonScale", text: "<b>🌕 달</b>에서 양팔저울 확인하기" }],
       why: "<b>6개 그대로</b>입니다.<br>" +
            "양팔저울은 <b>양쪽에 같은 중력이 걸립니다.</b> 사과도 6분의 1로 가벼워지고 " +
@@ -113,7 +113,7 @@
              "<b>달</b>에서 같은 사과를 매달면 몇 cm 늘어날까?",
       scene: "scale", setup: { thing: "apple", place: "earth" }, allow: ["thing", "place"],
       predict: { q: "달에서 용수철이 늘어나는 길이는?",
-                 opts: ["6 cm 그대로", "<b>6분의 1인 1 cm</b>", "6배인 36 cm"], ans: 1 },
+                 opts: ["6 cm 그대로", "6분의 1인 1 cm", "6배인 36 cm"], ans: 1 },
       goals: [{ key: "moonScale", text: "<b>🌕 달</b>에서 용수철저울 확인하기" }],
       why: "<b>1 cm</b> 입니다 — 6 cm 의 <b>6분의 1</b>.<br>" +
            "용수철은 <b>잡아당기는 힘(무게)만큼</b> 늘어납니다. 달에서는 사과의 무게가 " +
@@ -127,7 +127,7 @@
       scene: "scale", setup: { thing: "apple", place: "earth" }, allow: ["thing", "place"],
       predict: { q: "두 저울이 재는 것은?",
                  opts: ["둘 다 무게", "둘 다 질량",
-                        "<b>양팔저울은 질량, 용수철저울은 무게</b>"], ans: 2 },
+                        "양팔저울은 질량, 용수철저울은 무게"], ans: 2 },
       goals: [
         { key: "scaleEarth", text: "<b>🌏 지구</b>에서 두 저울 보기" },
         { key: "scaleMoon",  text: "<b>🌕 달</b>에서 두 저울 보기" }
@@ -627,7 +627,9 @@
       var opts = $("mOpts"); opts.innerHTML = "";
       M.predict.opts.forEach(function (t, i) {
         var b = document.createElement("button");
-        b.type = "button"; b.className = "opt"; b.innerHTML = t;
+        b.type = "button"; b.className = "opt";
+        /* 예측 보기에는 굵은 글씨를 쓰지 않는다 — 정답만 굵으면 답이 드러난다(2026-09-28). */
+        b.innerHTML = String(t).replace(/<\/?b>/g, "");
         b.addEventListener("click", function () {
           S.predictPick = i; S.missionState = "ready"; renderMissionBody();
         });
